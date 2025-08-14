@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright Smile Dental Clinic</title>
+    <link rel="icon" type="image/png" href="https://uploads.onecompiler.io/43s6xt6ew/43tnba3yq/Emblem%20Logo%20of%20Bright%20Smile%20Dental%20Clinic%20(1).png">
+    <style>
+        /* Design System Variables */
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #06b6d4;
+            --accent-color: #f59e0b;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-light: #9ca3af;
+            --background: #ffffff;
+            --background-light: #f8fafc;
+            --background-dark: #f1f5f9;
+            --border-color: #e5e7eb;
+            --success-color: #10b981;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 1.875rem;
+            --font-size-4xl: 2.25rem;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--background);
+        }
+
+        /* Typography */
+        h1 { font-size: var(--font-size-4xl); font-weight: 700; margin-bottom: var(--spacing-md); }
+        h2 { font-size: var(--font-size-3xl); font-weight: 600; margin-bottom: var(--spacing-md); }
+        h3 { font-size: var(--font-size-2xl); font-weight: 600; margin-bottom: var(--spacing-sm); }
+        h4 { font-size: var(--font-size-xl); font-weight: 500; margin-bottom: var(--spacing-sm); }
+        p { margin-bottom: var(--spacing-sm); color: var(--text-secondary); }
+
+        /* Layout Components */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        .section {
+            padding: var(--spacing-xl) 0;
+        }
+
+        .grid {
+            display: grid;
+            gap: var(--spacing-lg);
+        }
+
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+        /* Button System */
+        .btn {
+            display: inline-block;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Card System */
+        .card {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--background);
+            box-shadow: var(--shadow-sm);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-sm) 0;
+        }
+
+        .logo {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 40px;
+            vertical-align: middle;
+            margin-right: 10px;    
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-lg);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 2.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://uploads.onecompiler.io/43s6xt6ew/43tjf4szd/Untitled%20design%20(1).png') center/cover no-repeat; /* your image */
+            color: white;
+            padding: 120px 0 var(--spacing-xl);
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #2563eb 60%, #ffffff 100%);
+            opacity: 0.45; /* Try 0.5 to 0.7 */
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            color: white;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .hero p {
+            font-size: var(--font-size-lg);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--spacing-xl);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--background-light);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--spacing-md);
+            font-size: var(--font-size-2xl);
+            color: white;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: var(--background-dark);
+            border-radius: var(--border-radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .about-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: var(--border-radius-lg);
+            display: block;
+        }
+
+        /* Team Section */
+        .team {
+            background: var(--background-light);
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-photo {
+            width: 200px;
+            height: 200px;
+            background: var(--background-dark);
+            border-radius: 50%;
+            margin: 0 auto var(--spacing-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        } 
+        .team-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .testimonial-card {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .testimonial-content .stars {
+            color: var(--accent-color);
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .testimonial-content p {
+            font-style: italic;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .author-photo {
+            width: 50px;
+            height: 50px;
+            background: var(--background-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-xl);
+            flex-shrink: 0;
+        }
+
+        .author-info h4 {
+            margin: 0;
+            color: var(--text-primary);
+            font-size: var(--font-size-base);
+        }
+
+        .author-info span {
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--background-light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            /* Ensure square container */
+            aspect-ratio: 1 / 1;
+            width: 100%;
+            max-width: 500px; /* Optional: cap width for large screens */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .before-after-container {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 250px;
+        }
+
+        .before-after-image {
+            position: relative;
+            background: var(--background-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .before-after-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+            display: block;
+            border-radius: var(--border-radius-lg);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .before-after-image.before {
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+        }
+
+        .before-after-image.after {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .image-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .image-icon {
+            font-size: 3rem;
+        }
+
+        .before .image-icon {
+            filter: grayscale(100%);
+        }
+
+        .after .image-icon {
+            color: white;
+        }
+
+        .image-label {
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius);
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-primary);
+        }
+
+        .after .image-label {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: var(--spacing-lg);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            margin: 0 0 var(--spacing-xs) 0;
+            color: white;
+        }
+
+        .gallery-overlay p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--font-size-sm);
+        }
+
+        /* Contact CTA Section */
+        .contact-cta {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-content h2 {
+            color: white;
+            margin-bottom: var(--spacing-md);
+            font-size: var(--font-size-4xl);
+        }
+
+        .cta-content p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-xl);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: var(--spacing-lg);
+            justify-content: center;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn-cta-primary,
+        .btn-cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--spacing-xl);
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            border-radius: var(--border-radius-lg);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            min-width: 250px;
+            justify-content: center;
+        }
+
+        .btn-cta-primary {
+            background: white;
+            color: var(--primary-color);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-cta-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            background: #f8fafc;
+        }
+
+        .btn-cta-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-cta-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-icon {
+            font-size: var(--font-size-2xl);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: var(--font-size-2xl);
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: var(--spacing-xs);
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--background-light);
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: var(--spacing-lg);
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--font-size-lg);
+            flex-shrink: 0;
+        }
+
+        .contact-form-section {
+            border-top: 1px solid var(--border-color);
+            padding-top: var(--spacing-lg);
+        }
+
+        .contact-form-section h4 {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: var(--spacing-sm);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: var(--font-size-base);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-primary);
+            color: white;
+            padding: var(--spacing-xl) 0 var(--spacing-md);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin-bottom: var(--spacing-xs);
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--background);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+                padding-top: var(--spacing-xl);
+                transition: left 0.3s ease;
+                box-shadow: var(--shadow-lg);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 100px 0 var(--spacing-xl);
+            }
+
+            .hero h1 {
+                font-size: var(--font-size-3xl);
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-content h2 {
+                font-size: var(--font-size-3xl);
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: var(--spacing-md);
+            }
+
+            .btn-cta-primary,
+            .btn-cta-secondary {
+                width: 100%;
+                max-width: 320px;
+                justify-content: center;
+                min-width: auto;
+            }
+
+            .contact-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-photo {
+                width: 150px;
+                height: 150px;
+            }
+
+            h1 { font-size: var(--font-size-3xl); }
+            h2 { font-size: var(--font-size-2xl); }
+            h3 { font-size: var(--font-size-xl); }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 var(--spacing-xs);
+            }
+
+            .section {
+                padding: var(--spacing-lg) 0;
+            }
+
+            .hero {
+                padding: 80px 0 var(--spacing-lg);
+            }
+
+            .card {
+                padding: var(--spacing-md);
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Inline styles moved here */
+
+        /* Section Headings */
+        .section-heading {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* Team Member Role */
+        .team-role {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Gallery Section Paragraph */
+        .gallery-desc {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Contact Form Demo Message */
+        .contact-demo-msg {
+            margin-bottom: 1.5rem;
+            color: #f59e0b;
+            font-weight: 500;
+        }
+
+        .full-width {
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <a href="#home" class="logo">
+                    <img src="https://uploads.onecompiler.io/43s6xt6ew/43tnba3yq/Emblem%20Logo%20of%20Bright%20Smile%20Dental%20Clinic%20(1).png" alt="Bright Smile Logo">
+                    Bright Smile
+                </a>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#team" class="nav-link">Team</a></li>
+                    <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <h1>Your Perfect Smile Starts Here</h1>
+            <p>Experience exceptional dental care with our state-of-the-art facility and compassionate team. We're committed to making your dental health our priority.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Book Appointment</a>
+                <a href="#services" class="btn btn-secondary">Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section services">
+        <div class="container">
+            <div class="fade-in">
+                <h2 class="section-heading">Our Services</h2>
+                <div class="grid grid-3">
+                    <div class="card">
+                        <div class="service-icon">🦷</div>
+                        <h3>General Dentistry</h3>
+                        <p>Comprehensive dental care including cleanings, fillings, and preventive treatments to maintain your oral health.</p>
+                    </div>
+                    <div class="card">
+                        <div class="service-icon">✨</div>
+                        <h3>Cosmetic Dentistry</h3>
+                        <p>Transform your smile with veneers, whitening, and aesthetic treatments for a confident, beautiful smile.</p>
+                    </div>
+                    <div class="card">
+                        <div class="service-icon">🔧</div>
+                        <h3>Restorative Dentistry</h3>
+                        <p>Repair and restore damaged teeth with crowns, bridges, and implants using the latest technology.</p>
+                    </div>
+                    <div class="card">
+                        <div class="service-icon">👶</div>
+                        <h3>Pediatric Dentistry</h3>
+                        <p>Specialized dental care for children in a fun, comfortable environment that makes visits enjoyable.</p>
+                    </div>
+                    <div class="card">
+                        <div class="service-icon">🚨</div>
+                        <h3>Emergency Care</h3>
+                        <p>Immediate dental care for urgent situations. We're here when you need us most.</p>
+                    </div>
+                    <div class="card">
+                        <div class="service-icon">😴</div>
+                        <h3>Sedation Dentistry</h3>
+                        <p>Comfortable, anxiety-free dental treatments with various sedation options for your peace of mind.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="about-content fade-in">
+                <div class="about-image">
+                  <img src="https://uploads.onecompiler.io/43s6xt6ew/43tjf4szd/dc.jpg" alt="Clinic Photo" class="about-img">
+                </div>
+                <div>
+                    <h2>About Bright Smile Dental</h2>
+                    <p>For over 15 years, Bright Smile Dental has been providing exceptional dental care to our community. Our state-of-the-art facility combines the latest dental technology with a warm, welcoming atmosphere.</p>
+                    <p>We believe that everyone deserves a healthy, beautiful smile. Our team of experienced professionals is dedicated to providing personalized care that meets your unique needs and exceeds your expectations.</p>
+                    <p>From routine cleanings to complex procedures, we're committed to making your dental experience comfortable, efficient, and effective.</p>
+                    <a href="#contact" class="btn btn-primary">Schedule a Visit</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section team">
+        <div class="container">
+            <div class="fade-in">
+                <h2 class="section-heading">Meet Our Team</h2>
+                <div class="grid grid-3">
+                    <div class="card team-member">
+                        <div class="team-photo">
+                            <img src="https://uploads.onecompiler.io/43s6xt6ew/43tjf4szd/Dr.%20Michael%20Johnson.jpg" alt="Dr. Michael Johnson" class="team-img">
+                        </div>
+                        <h3>Dr. Michael Johnson</h3>
+                        <h4 class="team-role">Lead Dentist</h4>
+                        <p>15+ years of experience in general and cosmetic dentistry. Graduated from Harvard School of Dental Medicine.</p>
+                    </div>
+                    <div class="card team-member">
+                        <div class="team-photo">
+                            <img src="https://uploads.onecompiler.io/43s6xt6ew/43tjf4szd/Dr.%20Sarah%20Williams.jpg" alt="Dr. Sarah Williams" class="team-img">
+                        </div>
+                        <h3>Dr. Sarah Williams</h3>
+                        <h4 class="team-role">Pediatric Specialist</h4>
+                        <p>Specialized in pediatric dentistry with a gentle approach that makes children feel comfortable and safe.</p>
+                    </div>
+                    <div class="card team-member">
+                        <div class="team-photo">
+                            <img src="https://uploads.onecompiler.io/43s6xt6ew/43tjf4szd/Lisa%20Chen.jpg" alt="Lisa Chen" class="team-img">
+                        </div>
+                        <h3>Lisa Chen</h3>
+                        <h4 class="team-role">Dental Hygienist</h4>
+                        <p>Certified dental hygienist with expertise in preventive care and patient education for optimal oral health.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section">
+        <div class="container">
+            <div class="fade-in">
+                <h2 class="section-heading">What Our Patients Say</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                            <p>"Dr. Johnson and his team transformed my smile completely! I was so self-conscious about my teeth before, but now I can't stop smiling. The entire process was comfortable and professional."</p>
+                            <div class="testimonial-author">
+                                <div class="author-photo">👩</div>
+                                <div class="author-info">
+                                    <h4>Sarah Mitchell</h4>
+                                    <span>Cosmetic Dentistry Patient</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                            <p>"My kids actually look forward to their dental visits now! Dr. Williams is amazing with children, and the staff makes every appointment fun and stress-free."</p>
+                            <div class="testimonial-author">
+                                <div class="author-photo">👨</div>
+                                <div class="author-info">
+                                    <h4>Mark Thompson</h4>
+                                    <span>Parent of Pediatric Patients</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                            <p>"I had a dental emergency on a weekend, and they saw me immediately. The pain relief was instant, and the follow-up care was exceptional. Truly grateful for this team!"</p>
+                            <div class="testimonial-author">
+                                <div class="author-photo">👩</div>
+                                <div class="author-info">
+                                    <h4>Lisa Rodriguez</h4>
+                                    <span>Emergency Care Patient</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before & After Gallery Section -->
+    <section id="gallery" class="section gallery">
+        <div class="container">
+            <div class="fade-in">
+                <h2 class="section-heading">Before & After Gallery</h2>
+                <p class="gallery-desc">
+                    See the amazing transformations we've achieved for our patients. These results showcase our commitment to excellence in cosmetic and restorative dentistry.
+                </p>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://uploads.onecompiler.io/43s6xt6ew/43tjf4szd/Teeth%20Whitening.png" alt="Smile Makeover Before and After" class="before-after-img">
+                        <div class="gallery-overlay">
+                            <h4>Smile Makeover</h4>
+                            <p>Complete cosmetic transformation with veneers</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://uploads.onecompiler.io/43s6xt6ew/43tjf4szd/Smile%20Makeover.png" alt="Teeth Whitening Before and After" class="before-after-img">
+                        <div class="gallery-overlay">
+                            <h4>Teeth Whitening</h4>
+                            <p>Professional whitening treatment results</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://uploads.onecompiler.io/43s6xt6ew/43tjf4szd/Dental%20Implants.png" alt="Dental Implants Before and After" class="before-after-img">
+                        <div class="gallery-overlay">
+                            <h4>Dental Implants</h4>
+                            <p>Restored function and natural appearance</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://uploads.onecompiler.io/43s6xt6ew/43tjf4szd/Orthodontic%20Treatment.png" alt="Orthodontic Treatment Before and After" class="before-after-img">
+                        <div class="gallery-overlay">
+                            <h4>Orthodontic Treatment</h4>
+                            <p>Straightened teeth for a perfect smile</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section id="contact" class="section contact-cta">
+        <div class="container">
+            <div class="fade-in">
+                <div class="cta-content">
+                    <h2>Ready for Your Perfect Smile?</h2>
+                    <p>Book your appointment today and experience exceptional dental care in a comfortable, modern environment.</p>
+                    <div class="cta-buttons">
+                        <a href="tel:5551237645" class="btn btn-cta-primary">
+                            <span class="btn-icon">📞</span>
+                            Call Now: (555) 123-SMILE
+                        </a>
+                        <button class="btn btn-cta-secondary" id="contact-info-btn">
+                            <span class="btn-icon">📍</span>
+                            View Contact Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info Modal -->
+    <div class="modal-overlay" id="contact-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Contact Information</h3>
+                <button class="modal-close" id="close-modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="contact-info-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Dental Street<br>Smile City, SC 12345</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>(555) 123-SMILE<br>(555) 123-7645</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@brightsmile.com<br>appointments@brightsmile.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Mon-Fri: 8:00 AM - 6:00 PM<br>Sat: 9:00 AM - 3:00 PM<br>Sun: Closed</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-section">
+                    <h4>Send us a Message</h4>
+                    <p class="contact-demo-msg">Demo Form - Messages will not be sent</p>
+                    <form id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="name">Full Name</label>
+                                <input type="text" id="name" name="name" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email</label>
+                                <input type="email" id="email" name="email" class="form-input" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Phone</label>
+                                <input type="tel" id="phone" name="phone" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="service">Service</label>
+                                <select id="service" name="service" class="form-input">
+                                    <option value="">Select a service</option>
+                                    <option value="general">General Dentistry</option>
+                                    <option value="cosmetic">Cosmetic Dentistry</option>
+                                    <option value="restorative">Restorative Dentistry</option>
+                                    <option value="pediatric">Pediatric Dentistry</option>
+                                    <option value="emergency">Emergency Care</option>
+                                    <option value="sedation">Sedation Dentistry</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="message">Message</label>
+                            <textarea id="message" name="message" class="form-textarea" placeholder="Tell us about your dental needs or questions..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>🦷 Bright Smile Dental</h4>
+                    <p>Your trusted partner for comprehensive dental care. Creating beautiful, healthy smiles for over 15 years.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#about">About</a>
+                    <a href="#team">Team</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <a href="#services">General Dentistry</a>
+                    <a href="#services">Cosmetic Dentistry</a>
+                    <a href="#services">Restorative Dentistry</a>
+                    <a href="#services">Pediatric Dentistry</a>
+                    <a href="#services">Emergency Care</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📍 123 Dental Street, Smile City, SC 12345</p>
+                    <p>📞 (555) 123-SMILE</p>
+                    <p>✉️ info@brightsmile.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Bright Smile Dental Clinic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.textContent = '☰';
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Active navigation link
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Modal functionality
+        const contactModal = document.getElementById('contact-modal');
+        const contactInfoBtn = document.getElementById('contact-info-btn');
+        const closeModalBtn = document.getElementById('close-modal');
+
+        contactInfoBtn.addEventListener('click', () => {
+            contactModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            contactModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        contactModal.addEventListener('click', (e) => {
+            if (e.target === contactModal) {
+                contactModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && contactModal.classList.contains('active')) {
+                contactModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Contact form handling
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message
+            alert('Thank you for your message! This is a demo form, so your message was not actually sent. In a real website, this would be processed by a server.');
+            
+            // Reset form
+            e.target.reset();
+            
+            // Close modal
+            contactModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize animations on page load
+        window.addEventListener('load', () => {
+            // Trigger initial scroll event to set active nav link
+            window.dispatchEvent(new Event('scroll'));
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96e65b5960a8bc39',t:'MTc1NTA2ODY1MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
